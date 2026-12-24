@@ -55,7 +55,7 @@ jobs:
 
   # A merge to main deploys once CI is green, through devkit's shared deploy (worker-deploy.yml): it reads the D1 Time
   # Travel bookmark, applies the migrations that only add, deploys with cf, waits for /health to report this commit,
-  # checks that a signed-out visit is still sent to Access, and rolls the deploy back if not. Dormant until the repository
+  # checks that a signed-out visit is still sent to Access, and rolls the deploy back if not. It runs while the repository
   # variable CF_DEPLOY is 'true' (with D1_DATABASE_ID set, and the secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID).
   deploy:
     needs: ci
