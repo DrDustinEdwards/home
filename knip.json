@@ -1,0 +1,7 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  // workers/*.ts is the Worker's entrypoint; cloudflare.config.ts is read by cf, never imported.
+  "entry": ["workers/*.ts", "cloudflare.config.ts"],
+  // Used, but not by an import Knip reads: capsomer through app/app.css, isbot by site-runtime's React server entry.
+  "ignoreDependencies": ["capsomer", "isbot"]
+}
