@@ -1,0 +1,4 @@
+# Local only (copy to .dev.vars, never committed). The dev server signs a localhost request in as ADMIN_EMAIL.
+ADMIN_EMAIL=owner@example.com
+CO_OWNER_EMAILS=
+ACCESS_AUD=local

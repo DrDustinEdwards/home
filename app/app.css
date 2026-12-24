@@ -1,0 +1,56 @@
+/* home.dustinedwards.info on Capsomer. */
+@layer reset, cap;
+@import "capsomer/tokens.css";
+@import "capsomer/family-teal.css" layer(cap.tokens);
+@import "capsomer/fallback-fonts.css";
+@import "capsomer/base.css";
+@import "capsomer/layout.css";
+@import "capsomer/utilities.css";
+@import "capsomer/button.css";
+@import "capsomer/card.css";
+@import "capsomer/field.css";
+@import "capsomer/empty.css";
+
+.home-header,
+.home-main {
+  max-width: 64rem;
+  margin-inline: auto;
+  padding: 16px;
+}
+.home-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.home-header a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+}
+.home-header a[aria-current] {
+  font-weight: 700;
+}
+.home-mark {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.home-skip:focus {
+  position: static;
+  width: auto;
+  height: auto;
+  clip-path: none;
+}
+.home-meta {
+  color: var(--ink-muted);
+}
+.home-late {
+  color: var(--crit);
+  font-weight: 700;
+}
+.home-details {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
