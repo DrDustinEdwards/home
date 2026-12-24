@@ -33,7 +33,11 @@ export default {
         sha: env.DEPLOY_SHA,
       });
     }
-    const member = await accessAdmin(request, env);
+    // The dev server has no Access in front of it; a build drops this branch.
+    const member = await accessAdmin(
+      request,
+      import.meta.env.DEV ? { ...env, ACCESS_DEV_BYPASS: "1" } : env,
+    );
     let response: Response;
     if (!member) response = new Response("Not signed in.", { status: 403 });
     else {
