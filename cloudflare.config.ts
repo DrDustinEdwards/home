@@ -9,13 +9,15 @@ export default defineConfig({
     compatibilityDate: "2026-12-22",
     compatibilityFlags: ["nodejs_compat"],
     entrypoint: "./workers/app.ts",
-    // Only the Custom Domain, which Access covers: workers.dev and preview URLs would be a way around it.
+    // Only the Custom Domain, which Access covers (all but /health): workers.dev and preview URLs would be a way around it.
     workersDev: false,
     previewUrls: false,
     domains: ["home.dustinedwards.info"],
     observability: { enabled: true, logs: { enabled: true, headSamplingRate: 1 } },
     triggers: [triggers.scheduled({ schedule: "52 8 * * *" })],
     env: {
+      // The deployed commit for /health's `sha`: the deploy job's build reads GITHUB_SHA. Empty for a local build.
+      DEPLOY_SHA: bindings.text(process.env.GITHUB_SHA ?? ""),
       DB: bindings.d1({
         name: "home",
         id: process.env.HOME_D1_DATABASE_ID || "00000000-0000-4000-8000-000000000000",

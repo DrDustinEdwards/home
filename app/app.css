@@ -44,7 +44,7 @@
   clip-path: none;
 }
 .home-meta {
-  color: var(--ink-muted);
+  color: var(--muted);
 }
 .home-late {
   color: var(--crit);

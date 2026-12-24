@@ -2,3 +2,5 @@
 ADMIN_EMAIL=owner@example.com
 CO_OWNER_EMAILS=
 ACCESS_AUD=local
+# Lets a localhost URL in with no Access token (site-runtime ./access). Does nothing on any other host.
+ACCESS_DEV_BYPASS=1

@@ -1,7 +1,8 @@
-// Every request passes Access twice: at the edge, and here, where the token is verified and its address checked
+// Every request but /health passes Access twice: at the edge, and here, where the token is verified and its address checked
 // against the members (site-runtime ./access). The nightly cron dumps D1.
 import { createRequestHandler, RouterContextProvider } from "react-router";
 import { accessAdmin } from "@dustinedwards/site-runtime/access";
+import { healthResponse } from "@dustinedwards/site-runtime/health";
 import { cloudflareContext } from "@dustinedwards/site-runtime/context";
 import { refuseCrossSite } from "@dustinedwards/site-runtime/origin";
 import { pageSecurity } from "@dustinedwards/site-runtime/page-headers";
@@ -24,11 +25,15 @@ const { withSecurityHeaders } = pageSecurity({
 
 export default {
   async fetch(request, env, ctx) {
-    // The dev server has no Access in front of it; a build drops this branch.
-    const member = await accessAdmin(
-      request,
-      import.meta.env.DEV ? { ...env, ACCESS_DEV_BYPASS: "1" } : env,
-    );
+    // The one public path (Access bypasses it): the deploy gate reads the commit here. It holds no record.
+    if (new URL(request.url).pathname === "/health") {
+      return healthResponse({
+        ping: () => env.DB.prepare("select 1").first(),
+        backup: () => backup.status(env),
+        sha: env.DEPLOY_SHA,
+      });
+    }
+    const member = await accessAdmin(request, env);
     let response: Response;
     if (!member) response = new Response("Not signed in.", { status: 403 });
     else {

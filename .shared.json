@@ -1,0 +1,7 @@
+{
+  "apps": { ".": "private" },
+  "waive": {
+    "csp": "the pages run no script, so the Worker sends a literal default-src 'none' policy, stricter than the builder's default-src 'self'",
+    "cspReport": "a private site with no script: there is nothing to collect from two signed-in readers"
+  }
+}
