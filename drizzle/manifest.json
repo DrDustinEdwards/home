@@ -1,0 +1,7 @@
+{
+  "note": "sha256 of each migration. devkit-migrations compares against this. Adding a migration means adding its hash in the same commit.",
+  "expand_only_after": "0000_records.sql",
+  "sha256": {
+    "0000_records.sql": "bc66cad4b9f39e6d94e55395823caafb3dcf16c7ce9ef8a5eda20e7b8571e3ac"
+  }
+}
