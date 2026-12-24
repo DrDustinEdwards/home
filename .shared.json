@@ -1,0 +1,10 @@
+{
+  "apps": { ".": "private" },
+  "copies": {
+    "workers/app.ts": "it only hands site-runtime ./access its own dev switch under vite dev: cf loads no undeclared binding from .dev.vars, and a build drops the branch"
+  },
+  "waive": {
+    "csp": "the pages run no script, so the Worker sends a literal default-src 'none' policy, stricter than the builder's default-src 'self'",
+    "cspReport": "a private site with no script: there is nothing to collect from two signed-in readers"
+  }
+}
