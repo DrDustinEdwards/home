@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { formatDate, sectionOf, today } from "~/lib/records";
+import { formatDate, findSection, today } from "~/lib/records";
 import type { Row } from "~/lib/store.server";
 
 /** Records as cards. A dated one carries its date and a Done button, which posts to the page it is on. */
@@ -13,7 +13,7 @@ export function RecordList({ rows, showSection = false }: { rows: Row[]; showSec
             <h3>
               <Link to={`/records/${row.id}`}>{row.title}</Link>
             </h3>
-            {showSection ? <p className="home-meta">{sectionOf(row.section)?.label}</p> : null}
+            {showSection ? <p className="home-meta">{findSection(row.section)?.label}</p> : null}
             {row.due_on ? (
               <p className={row.due_on < now ? "home-late" : "home-meta"}>
                 {row.due_on < now ? "Overdue since " : "Due "}

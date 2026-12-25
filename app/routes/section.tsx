@@ -3,7 +3,7 @@ import { getEnv } from "@dustinedwards/site-runtime/context";
 import { RecordList } from "~/components/RecordList";
 import { markDone } from "~/lib/done.server";
 import { memberContext } from "~/lib/member";
-import { sectionOf } from "~/lib/records";
+import { findSection } from "~/lib/records";
 import { inSection } from "~/lib/store.server";
 import type { Route } from "./+types/section";
 
@@ -12,7 +12,7 @@ export const meta: Route.MetaFunction = ({ loaderData }) => [
 ];
 
 export async function loader({ params, context }: Route.LoaderArgs) {
-  const section = sectionOf(params.section);
+  const section = findSection(params.section);
   if (!section) throw data(null, { status: 404 });
   return { section, rows: await inSection(getEnv(context).DB, section.id) };
 }

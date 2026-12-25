@@ -27,7 +27,7 @@ export interface RecordInput {
   repeats: Repeats;
 }
 
-export const sectionOf = (id: string | undefined) => SECTIONS.find((s) => s.id === id);
+export const findSection = (id: string | undefined) => SECTIONS.find((s) => s.id === id);
 
 /** Today in the household's time zone, as YYYY-MM-DD. */
 export const today = (now = new Date()) =>
@@ -63,7 +63,7 @@ const field = (form: FormData, name: string) => {
 
 /** A submitted form as a record, or the one sentence that says what to fix. */
 export function parseRecord(form: FormData): { record: RecordInput } | { error: string } {
-  const section = sectionOf(field(form, "section"))?.id;
+  const section = findSection(field(form, "section"))?.id;
   const title = field(form, "title");
   const details = field(form, "details");
   const link = field(form, "link");
