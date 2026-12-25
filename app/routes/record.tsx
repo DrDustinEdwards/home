@@ -2,7 +2,7 @@
 import { data, redirect } from "react-router";
 import { getEnv } from "@dustinedwards/site-runtime/context";
 import { memberContext } from "~/lib/member";
-import { parseRecord, REPEATS, sectionOf, SECTIONS } from "~/lib/records";
+import { parseRecord, REPEATS, findSection, SECTIONS } from "~/lib/records";
 import { findRecord, removeRecord, saveRecord } from "~/lib/store.server";
 import type { Route } from "./+types/record";
 
@@ -13,7 +13,7 @@ export const meta: Route.MetaFunction = ({ loaderData }) => [
 export async function loader({ params, request, context }: Route.LoaderArgs) {
   const row = params.id ? await findRecord(getEnv(context).DB, params.id) : null;
   if (params.id && !row) throw data(null, { status: 404 });
-  const asked = sectionOf(new URL(request.url).searchParams.get("section") ?? undefined);
+  const asked = findSection(new URL(request.url).searchParams.get("section") ?? undefined);
   return { row, section: row?.section ?? asked?.id ?? SECTIONS[0].id };
 }
 
