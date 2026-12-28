@@ -1,6 +1,12 @@
 {
   "extends": "./tsconfig.json",
-  "include": ["vite.config.ts", "react-router.config.ts", "test/**/*", "app/lib/records.ts"],
+  "include": [
+    "vite.config.ts",
+    "react-router.config.ts",
+    "test/**/*",
+    "app/lib/records.ts",
+    "workers/public-paths.ts"
+  ],
   "compilerOptions": {
     "composite": true,
     "types": ["node"],
