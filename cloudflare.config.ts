@@ -23,6 +23,11 @@ export default defineConfig({
         id: process.env.HOME_D1_DATABASE_ID || "00000000-0000-4000-8000-000000000000",
       }),
       BACKUPS: bindings.r2({ name: "home-backups" }),
+      // Browsers' policy reports, counted per address. Each Worker has its own namespace id; no other one uses 7901.
+      CSP_REPORT_RATE_LIMIT: bindings.rateLimit({
+        namespace: "7901",
+        simple: { limit: 60, period: 60 },
+      }),
       ACCESS_TEAM_DOMAIN: bindings.text("https://dustinedwards.cloudflareaccess.com"),
       // Who may sign in, and the Access application's audience tag.
       ADMIN_EMAIL: bindings.secret(),

@@ -1,4 +1,5 @@
-import { addDays, nextDue, today, type RecordInput, type Repeats, type SectionId } from "./records";
+import { addDays } from "@dustinedwards/site-runtime/time";
+import { nextDue, today, type RecordInput, type Repeats, type SectionId } from "./records";
 
 export interface Row {
   id: string;

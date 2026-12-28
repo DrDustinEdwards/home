@@ -1,4 +1,6 @@
 // What a record is, and the dates it moves through. Pure: the routes and the tests share it.
+import { addDays } from "@dustinedwards/site-runtime/time";
+
 export const SECTIONS = [
   { id: "reminders", label: "Reminders" },
   { id: "house", label: "House" },
@@ -32,9 +34,6 @@ export const findSection = (id: string | undefined) => SECTIONS.find((s) => s.id
 /** Today in the household's time zone, as YYYY-MM-DD. */
 export const today = (now = new Date()) =>
   new Intl.DateTimeFormat("en-CA", { timeZone: "America/Chicago" }).format(now);
-
-export const addDays = (date: string, days: number) =>
-  new Date(Date.parse(`${date}T00:00:00Z`) + days * 86_400_000).toISOString().slice(0, 10);
 
 /** The next date of a repeating record: `anchorDay` of the next month or year, clamped to the month's length. */
 export function nextDue(dueOn: string, repeats: "monthly" | "yearly", anchorDay: number): string {
