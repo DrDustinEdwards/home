@@ -1,5 +1,5 @@
-// Every request but /health and security.txt passes Access twice: at the edge, and here, where the token is verified and its address checked
-// against the members (site-runtime ./access). The nightly cron dumps D1.
+// The front page, /health and security.txt are public. Every other request passes Access twice: at the edge (/my) and here,
+// where the token is verified and its address checked against the members (site-runtime ./access). The nightly cron dumps D1.
 import { createRequestHandler, RouterContextProvider } from "react-router";
 import { accessAdmin } from "@dustinedwards/site-runtime/access";
 import { healthResponse } from "@dustinedwards/site-runtime/health";
@@ -9,16 +9,24 @@ import { pageSecurity } from "@dustinedwards/site-runtime/page-headers";
 import { buildSecurityHeaders } from "@dustinedwards/site-runtime/headers";
 import { backup } from "../app/lib/backup.server";
 import { memberContext } from "../app/lib/member";
-import { publicResponse } from "./public-paths";
+import { isFrontPage, isMemberPath, publicResponse } from "./public-paths";
 
 const render = createRequestHandler(
   () => import("virtual:react-router/server-build"),
   import.meta.env.MODE,
 );
 
-// The pages run no script at all.
+// The pages run no script at all, so a form posts natively. Under the standard's no-referrer a browser sends that post with
+// `Origin: null`, which React Router refuses; same-origin keeps the Origin here and still tells other sites nothing.
 const { withSecurityHeaders } = pageSecurity({
-  set: buildSecurityHeaders(),
+  set: buildSecurityHeaders({
+    overrides: {
+      "Referrer-Policy": {
+        value: "same-origin",
+        reason: "a form post with no script keeps its Origin",
+      },
+    },
+  }),
   policy: () =>
     "default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
   staged: false,
@@ -34,6 +42,13 @@ export default {
       }),
     );
     if (open) return withSecurityHeaders(await open, request);
+    if (isFrontPage(request)) {
+      const context = new RouterContextProvider();
+      context.set(cloudflareContext, { env, ctx });
+      return withSecurityHeaders(await render(request, context), request);
+    }
+    if (!isMemberPath(request))
+      return withSecurityHeaders(new Response("Not found", { status: 404 }), request);
     // The dev server has no Access in front of it; a build drops this branch.
     const member = await accessAdmin(
       request,

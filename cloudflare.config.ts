@@ -9,7 +9,7 @@ export default defineConfig({
     compatibilityDate: "2026-12-22",
     compatibilityFlags: ["nodejs_compat"],
     entrypoint: "./workers/app.ts",
-    // Only the Custom Domain, which Access covers (all but /health): workers.dev and preview URLs would be a way around it.
+    // Only the Custom Domain, where Access covers /my: workers.dev and preview URLs would be a way around it.
     workersDev: false,
     previewUrls: false,
     domains: ["home.dustinedwards.info"],
