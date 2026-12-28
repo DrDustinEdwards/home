@@ -1,4 +1,4 @@
-// The front page, /health and security.txt are public. Every other request passes Access twice: at the edge (/my) and here,
+// The front page, /health, /csp-report and security.txt are public. Every other request passes Access twice: at the edge (/my) and here,
 // where the token is verified and its address checked against the members (site-runtime ./access). The nightly cron dumps D1.
 import { createRequestHandler, RouterContextProvider } from "react-router";
 import { accessAdmin } from "@dustinedwards/site-runtime/access";
@@ -7,6 +7,8 @@ import { cloudflareContext } from "@dustinedwards/site-runtime/context";
 import { refuseCrossSite } from "@dustinedwards/site-runtime/origin";
 import { pageSecurity } from "@dustinedwards/site-runtime/page-headers";
 import { buildSecurityHeaders } from "@dustinedwards/site-runtime/headers";
+import { home } from "@dustinedwards/site-runtime/sites";
+import { CSP_REPORT_GROUP, CSP_REPORT_PATH } from "@dustinedwards/site-runtime/csp";
 import { backup } from "../app/lib/backup.server";
 import { memberContext } from "../app/lib/member";
 import { isFrontPage, isMemberPath, publicResponse } from "./public-paths";
@@ -16,30 +18,25 @@ const render = createRequestHandler(
   import.meta.env.MODE,
 );
 
-// The pages run no script at all, so a form posts natively. Under the standard's no-referrer a browser sends that post with
-// `Origin: null`, which React Router refuses; same-origin keeps the Origin here and still tells other sites nothing.
+// The pages run no script at all: the policy names only what they load.
 const { withSecurityHeaders } = pageSecurity({
-  set: buildSecurityHeaders({
-    overrides: {
-      "Referrer-Policy": {
-        value: "same-origin",
-        reason: "a form post with no script keeps its Origin",
-      },
-    },
-  }),
+  set: buildSecurityHeaders({ site: home }),
   policy: () =>
-    "default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
+    `default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; report-uri ${CSP_REPORT_PATH}; report-to ${CSP_REPORT_GROUP}`,
   staged: false,
 });
 
 export default {
   async fetch(request, env, ctx) {
-    const open = publicResponse(request, () =>
-      healthResponse({
-        ping: () => env.DB.prepare("select 1").first(),
-        backup: () => backup.status(env),
-        sha: env.DEPLOY_SHA,
-      }),
+    const open = publicResponse(
+      request,
+      () =>
+        healthResponse({
+          ping: () => env.DB.prepare("select 1").first(),
+          backup: () => backup.status(env),
+          sha: env.DEPLOY_SHA,
+        }),
+      env.CSP_REPORT_RATE_LIMIT,
     );
     if (open) return withSecurityHeaders(await open, request);
     if (isFrontPage(request)) {
