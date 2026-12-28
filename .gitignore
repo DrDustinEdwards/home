@@ -14,3 +14,4 @@
 
 !.dev.vars.example
 .claude/settings.local.json
+public/_headers
