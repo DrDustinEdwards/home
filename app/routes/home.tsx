@@ -25,7 +25,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
         <p>Nothing is due in the next 60 days.</p>
       )}
       <p>
-        <Link to="/new" className="cap-btn" data-variant="primary">
+        <Link to="/my/new" className="cap-btn" data-variant="primary">
           Add a record
         </Link>
       </p>

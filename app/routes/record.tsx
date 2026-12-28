@@ -1,4 +1,4 @@
-// One form for a new record (/new) and an existing one (/records/:id).
+// One form for a new record (/my/new) and an existing one (/my/records/:id).
 import { data, redirect } from "react-router";
 import { getEnv } from "@dustinedwards/site-runtime/context";
 import { memberContext } from "~/lib/member";
@@ -24,12 +24,12 @@ export async function action({ params, request, context }: Route.ActionArgs) {
   if (params.id && !row) throw data(null, { status: 404 });
   if (row && form.get("intent") === "delete") {
     await removeRecord(db, row.id);
-    return redirect(`/${row.section}`, 303);
+    return redirect(`/my/${row.section}`, 303);
   }
   const parsed = parseRecord(form);
   if ("error" in parsed) return data({ error: parsed.error, sent: Object.fromEntries(form) }, 400);
   await saveRecord(db, row?.id ?? crypto.randomUUID(), parsed.record, context.get(memberContext));
-  return redirect(`/${parsed.record.section}`, 303);
+  return redirect(`/my/${parsed.record.section}`, 303);
 }
 
 export default function RecordForm({ loaderData, actionData }: Route.ComponentProps) {

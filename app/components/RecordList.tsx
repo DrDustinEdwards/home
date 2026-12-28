@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { Form, Link } from "react-router";
 import { formatDay, findSection, today } from "~/lib/records";
 import type { Row } from "~/lib/store.server";
 
@@ -11,7 +11,7 @@ export function RecordList({ rows, showSection = false }: { rows: Row[]; showSec
         <li key={row.id}>
           <article className="cap-card">
             <h3>
-              <Link to={`/records/${row.id}`}>{row.title}</Link>
+              <Link to={`/my/records/${row.id}`}>{row.title}</Link>
             </h3>
             {showSection ? <p className="home-meta">{findSection(row.section)?.label}</p> : null}
             {row.due_on ? (
@@ -29,12 +29,12 @@ export function RecordList({ rows, showSection = false }: { rows: Row[]; showSec
               </p>
             ) : null}
             {row.due_on ? (
-              <form method="post">
+              <Form method="post">
                 <input type="hidden" name="done" value={row.id} />
                 <button type="submit" className="cap-btn" data-variant="secondary" data-size="sm">
                   Done<span className="cap-sr-only">: {row.title}</span>
                 </button>
-              </form>
+              </Form>
             ) : null}
           </article>
         </li>

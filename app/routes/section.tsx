@@ -26,7 +26,7 @@ export default function Section({ loaderData: { section, rows } }: Route.Compone
       <h1>{section.label}</h1>
       {rows.length ? <RecordList rows={rows} /> : <p>Nothing here yet.</p>}
       <p>
-        <Link to={`/new?section=${section.id}`} className="cap-btn" data-variant="primary">
+        <Link to={`/my/new?section=${section.id}`} className="cap-btn" data-variant="primary">
           Add a record
         </Link>
       </p>

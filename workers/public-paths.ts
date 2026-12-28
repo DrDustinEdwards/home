@@ -1,6 +1,13 @@
 import { securityTxtResponse } from "@dustinedwards/site-runtime/security-txt";
 
-/** The two paths anyone may ask for (Access bypasses them), or null for every other. Neither holds a record. */
+/** The front page: anyone may read it, and its route loads nothing. */
+export const isFrontPage = (request: Request) =>
+  (request.method === "GET" || request.method === "HEAD") && new URL(request.url).pathname === "/";
+
+/** The signed-in pages, the paths Access covers. */
+export const isMemberPath = (request: Request) => /^\/my(\/|$)/.test(new URL(request.url).pathname);
+
+/** The two files anyone may ask for, or null for every other path. Neither holds a record. */
 export function publicResponse(request: Request, health: () => Promise<Response>) {
   const url = new URL(request.url);
   // Where to report a vulnerability (RFC 9116).
