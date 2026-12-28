@@ -46,7 +46,7 @@ export function nextDue(dueOn: string, repeats: "monthly" | "yearly", anchorDay:
   return new Date(Date.UTC(y, m, Math.min(anchorDay, last))).toISOString().slice(0, 10);
 }
 
-export const formatDate = (date: string) =>
+export const formatDay = (date: string) =>
   new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" }).format(
     new Date(`${date}T00:00:00Z`),
   );
