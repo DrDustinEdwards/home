@@ -18,7 +18,7 @@
   },
   "dependencies": {
     "@dustinedwards/d1-dump": "github:DrDustinEdwards/d1-dump#v1.1.0",
-    "@dustinedwards/site-runtime": "github:DrDustinEdwards/site-runtime#v1.6.0",
+    "@dustinedwards/site-runtime": "github:DrDustinEdwards/site-runtime#v1.6.1",
     "capsomer": "github:DrDustinEdwards/capsomer#v2.2.2",
     "isbot": "5.2.8",
     "react": "19.3.1",
